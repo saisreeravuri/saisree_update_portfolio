@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saisree Ravuri | Full Stack Dev</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Saisree Ravuri</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" onclick="toggleTheme()">☀ / 🌙</button>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <h2><span id="typed"></span></h2>
+    <p class="headline-subtext">I'm passionate about building performant, delightful, and impactful web apps that scale.</p>
+  </section>
+
+  <section id="skills" class="glass-panel">
+    <h2>Tech Stack</h2>
+    <div class="skills-grid">
+      <div><i class="fab fa-js-square"></i> JavaScript</div>
+      <div><i class="fab fa-react"></i> React.js</div>
+      <div><i class="fab fa-node"></i> Node.js</div>
+      <div><i class="fas fa-database"></i> MongoDB</div>
+      <div><i class="fab fa-python"></i> Python</div>
+      <div><i class="fab fa-git-alt"></i> Git & GitHub</div>
+      <div><i class="fab fa-html5"></i> HTML5</div>
+      <div><i class="fab fa-css3-alt"></i> CSS3</div>
+    </div>
+  </section>
+
+  <section id="about" class="glass-panel">
+    <div class="profile-photo">
+      <img src="assets/saisree_photo.jpg" alt="Saisree Ravuri"/>
+    </div>
+    <div class="about-text">
+      <h2>About Me</h2>
+      <p>I’m a <strong>Full Stack Developer</strong> with over 3 years of experience building robust and user-centered web applications using modern tech stacks like MERN, Python, and cloud platforms.</p>
+      <p>I'm obsessed with clean code, scalability, and creating solutions that make a difference.</p>
+      <a href="assets/saisree_ravuri_updated_resume.pdf" download><button class="resume-btn">📄 View My Resume</button></a>
+    </div>
+  </section>
+
+  <section id="projects" class="glass-panel">
+    <h2>Featured Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <img src="assets/main_page.JPG" alt="Task Manager App"/>
+        <h3>📝 Task Manager</h3>
+        <p>Mobile‑first task manager with user auth, built with React, Node, and MongoDB.</p>
+        <a href="#">GitHub →</a> | <a href="#">Live Demo →</a>
+      </div>
+      <div class="project">
+        <img src="assets/10th slide.JPG" alt="E-commerce"/>
+        <h3>🛒 E‑commerce Platform</h3>
+        <p>Full-featured store with Stripe checkout, responsive UI, and admin dashboard.</p>
+        <a href="#">GitHub →</a> | <a href="#">Live Demo →</a>
+      </div>
+      <div class="project">
+        <img src="assets/main_page.JPG" alt="Travel Buddy Finder"/>
+        <h3>🌍 Travel Buddy Finder</h3>
+        <p>AI-powered traveler match, real-time chat, and admin tools. Built with Firebase + OpenAI API.</p>
+        <a href="#">Preview →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="glass-panel">
+    <h2>Contact Me</h2>
+    <p>If you're hiring or want to collaborate on something cool, let's talk.</p>
+    <form id="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required/>
+      <input type="email" name="email" placeholder="Your Email" required/>
+      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+      <p id="form-status"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>💡 AI Assistant: Never stop creating.</p>
+    <p>&copy; 2025 Saisree Ravuri</p>
+  </footer>
+
+  <script>
+    new Typed('#typed', {
+      strings: ["Hello, I'm Saisree.", "Let's build something incredible together."],
+      typeSpeed: 60,
+      backSpeed: 30,
+      loop: true
+    });
+
+    if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target, status = document.getElementById('form-status');
+      const data = new FormData(form);
+      const endpoint = '<YOUR_FORMSPREE_ENDPOINT>';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          status.textContent = '✅ Message sent. Thank you!';
+          form.reset();
+        } else status.textContent = '❌ Error. Please try again.';
+      } catch {
+        status.textContent = '⚠️ Network error.';
+      }
+    });
+  </script>
+</body>
+</html>
